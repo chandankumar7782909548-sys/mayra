@@ -1,0 +1,6 @@
+{
+  "name": "Vani Jarvis",
+  "description": "Native Android Kotlin & Jetpack Compose AI Assistant with Hindi/Hinglish voice control, Gemini TTS, Accessibility Service navigation, and live interactive device simulator.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

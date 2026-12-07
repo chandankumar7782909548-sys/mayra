@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --font-sans: 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #060910;
+    color: #e2e8f0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(180deg);
+  }
+}
+
+@keyframes orb-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-ring-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes wave-pulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.jarvis-orb-breathe {
+  animation: orb-breathe 8s ease-in-out infinite;
+}
+
+.jarvis-ring-spin {
+  animation: orb-ring-spin 14s linear infinite;
+}
+
+.jarvis-ring-spin-reverse {
+  animation: orb-ring-spin-reverse 20s linear infinite;
+}
+
+.jarvis-glass {
+  background: rgba(12, 18, 30, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.jarvis-glass-subtle {
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+@keyframes rgb-gradient-shift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes rgb-ring-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rgb-side-rail {
+  background: linear-gradient(
+    180deg,
+    #22d3ee 0%,
+    #3b82f6 18%,
+    #a855f7 38%,
+    #ec4899 58%,
+    #f43f5e 76%,
+    #10b981 90%,
+    #22d3ee 100%
+  );
+  background-size: 100% 240%;
+  animation: rgb-gradient-shift 5.5s ease-in-out infinite;
+}
+
+.rgb-ring-flow {
+  background: conic-gradient(
+    from 0deg,
+    #22d3ee,
+    #3b82f6,
+    #a855f7,
+    #ec4899,
+    #f43f5e,
+    #22d3ee
+  );
+  animation: rgb-ring-rotate 7s linear infinite;
+}
+
+.rgb-border-glow {
+  box-shadow:
+    -14px 0 38px -12px rgba(34, 211, 238, 0.35),
+    14px 0 38px -12px rgba(236, 72, 153, 0.35),
+    0 24px 60px -18px rgba(0, 0, 0, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgb-side-rail,
+  .rgb-ring-flow,
+  .jarvis-orb-breathe,
+  .jarvis-ring-spin,
+  .jarvis-ring-spin-reverse {
+    animation: none;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.4);
+}
